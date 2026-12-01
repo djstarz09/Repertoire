@@ -12,7 +12,7 @@ import Contact from "./components/Contact";
 import Toast from "./components/Toast";
 
 function Portfolio() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const [toast, setToast] = useState("");
 
   useEffect(() => {

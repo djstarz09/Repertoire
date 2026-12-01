@@ -1,3 +1,4 @@
+
 import {
   ArrowDown,
   ArrowRight,
@@ -7,11 +8,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const roles = [
+  "Data Analyst",
   "AI/ML Engineer",
+  "ML Engineer",
   "GenAI Engineer",
   "Software Engineer",
-  "Backend Developer",
-  "Full Stack Developer",
   "Python Developer"
 ];
 
@@ -35,18 +36,14 @@ function TypingText() {
         const next = current.slice(0, text.length + 1);
         setText(next);
 
-        if (next === current) {
-          setDeleting(true);
-        }
+        if (next === current) setDeleting(true);
       } else {
         const next = current.slice(0, text.length - 1);
         setText(next);
 
         if (!next) {
           setDeleting(false);
-          setRoleIndex(
-            (prev) => (prev + 1) % roles.length
-          );
+          setRoleIndex((prev) => (prev + 1) % roles.length);
         }
       }
     }, deleting ? 45 : text.length === current.length ? 1500 : 75);
@@ -64,15 +61,15 @@ function TypingText() {
 
 export default function Hero() {
   const scrollProjects = () => {
-    document
-      .getElementById("projects")
-      ?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("projects")?.scrollIntoView({
+      behavior: "smooth"
+    });
   };
 
   const scrollContact = () => {
-    document
-      .getElementById("contact")
-      ?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("contact")?.scrollIntoView({
+      behavior: "smooth"
+    });
   };
 
   return (
@@ -96,14 +93,16 @@ export default function Hero() {
         }}
       />
 
-      <div className="container-custom">
-        <div className="max-w-4xl">
+      <div className="container-custom relative z-10">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
+
+          {/* LEFT SIDE - INTRODUCTION */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-500">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
               Open to work · India
             </div>
@@ -112,7 +111,7 @@ export default function Hero() {
               Hello, I'm <b>Jaganath</b> - Open to entry-level roles in
             </p>
 
-            <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-8xl">
+            <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
               <TypingText />
             </h1>
 
@@ -123,10 +122,7 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <button
-                onClick={scrollProjects}
-                className="btn-primary"
-              >
+              <button onClick={scrollProjects} className="btn-primary">
                 View Projects
                 <ArrowRight size={17} />
               </button>
@@ -140,50 +136,78 @@ export default function Hero() {
                 <Download size={17} />
               </a>
 
-              <button
-                onClick={scrollContact}
-                className="btn-secondary"
-              >
+              <button onClick={scrollContact} className="btn-secondary">
                 Hire Me
               </button>
             </div>
 
             <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-800 pt-7 text-sm text-slate-500">
               <span>
-                <strong className="text-slate-200">
-                  8.18
-                </strong>{" "}
-                CGPA
+                <strong className="text-slate-200">8.18</strong> CGPA
               </span>
               <span>
-                <strong className="text-slate-200">
-                  2026
-                </strong>{" "}
-                Graduation
+                <strong className="text-slate-200">2026</strong> Graduation
               </span>
               <span>
-                <strong className="text-slate-200">
-                  AI/ML
-                </strong>{" "}
-                Focus
+                <strong className="text-slate-200">AI/ML</strong> Focus
               </span>
               <span>
-                <strong className="text-slate-200">
-                  Hyderabad
-                </strong>{" "}
-                Preferred
+                <strong className="text-slate-200">Hyderabad</strong> Preferred
               </span>
             </div>
           </motion.div>
+
+          {/* RIGHT SIDE - PROFILE PHOTO */}
+          <motion.div
+            className="relative mx-auto flex w-full max-w-[380px] items-center justify-center py-8 lg:max-w-none"
+            initial={{ opacity: 0, scale: 0.85, x: 35 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 0.9, delay: 0.2 }}
+          >
+            {/* Background glow */}
+            <div className="absolute h-[280px] w-[280px] rounded-full bg-blue-500/20 blur-[70px] sm:h-[360px] sm:w-[360px]" />
+
+            {/* Gradient circular border */}
+            <div className="relative h-[260px] w-[260px] rounded-full bg-gradient-to-br from-sky-400 via-blue-500 to-purple-500 p-[5px] shadow-[0_0_60px_rgba(59,130,246,0.25)] sm:h-[340px] sm:w-[340px] lg:h-[370px] lg:w-[370px]">
+
+              {/* Photo */}
+              <div className="h-full w-full overflow-hidden rounded-full border-4 border-slate-950 bg-slate-900">
+                <img
+                  src="/profile.jpeg"
+                  alt="Jaganath - AI and ML Engineer"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+
+            {/* Decorative floating element */}
+            <motion.div
+              className="absolute bottom-10 right-0 rounded-xl border border-slate-200 bg-white/90 px-4 py-3 shadow-xl backdrop-blur-md sm:right-[-10px]"
+              animate={{ y: [0, -8, 0] }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              <p className="text-sm font-semibold text-slate-800">
+                AI/ML Enthusiast
+              </p>
+              <p className="text-xs text-slate-500">
+                Building practical AI
+              </p>
+            </motion.div>
+          </motion.div>
         </div>
 
+        {/* SCROLL DOWN */}
         <motion.button
           onClick={() =>
-            document
-              .getElementById("about")
-              ?.scrollIntoView({ behavior: "smooth" })
+            document.getElementById("about")?.scrollIntoView({
+              behavior: "smooth"
+            })
           }
-          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-slate-500 sm:block"
+          className="absolute bottom-[-35px] left-1/2 hidden -translate-x-1/2 text-slate-500 sm:block"
           animate={{ y: [0, 7, 0] }}
           transition={{
             duration: 2,

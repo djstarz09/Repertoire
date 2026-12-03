@@ -90,12 +90,11 @@ const projects = [
 
 ];
 
-const filters = ["All", "GenAI", "ML", "Web"];
+const filters = ["All", "GenAI", "ML"];
 
 const categoryIcons = {
   GenAI: Sparkles,
   ML: Brain,
-  Web: Globe,
 };
 
 export default function Projects() {
